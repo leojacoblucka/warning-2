@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⚠️ Critical Security Notice</title>
+    <style>
+        :root {
+            --bg-color: #0d0e12;
+            --card-bg: #171923;
+            --warning-orange: #ff9f43;
+            --text-main: #ffffff;
+            --text-muted: #a0aec0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            color: var(--text-main);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 420px;
+            background: var(--card-bg);
+            padding: 35px 25px;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.7);
+            border: 1px solid rgba(255, 159, 67, 0.2);
+            text-align: center;
+        }
+
+        .icon {
+            font-size: 3.5rem;
+            color: var(--warning-orange);
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            font-size: 1.5rem;
+            margin-bottom: 12px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        .log-box {
+            background: #0d0e12;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            padding: 15px;
+            text-align: left;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.85rem;
+            margin-bottom: 25px;
+            color: #ced4da;
+        }
+
+        .log-line {
+            margin-bottom: 6px;
+        }
+
+        .log-line span {
+            color: var(--warning-orange);
+        }
+
+        .btn {
+            background: var(--warning-orange);
+            color: #0d0e12;
+            border: none;
+            padding: 14px 28px;
+            font-size: 1rem;
+            font-weight: 700;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 15px rgba(255, 159, 67, 0.3);
+            width: 100%;
+        }
+
+        .btn:hover {
+            transform: translateY(-1px);
+            background: #ffb05c;
+        }
+
+        /* Puzzle styling */
+        .puzzle-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .puzzle-piece {
+            background: #2d3748;
+            border: 2px solid transparent;
+            border-radius: 8px;
+            padding: 15px 5px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            user-select: none;
+            transition: all 0.2s;
+        }
+
+        .puzzle-piece.selected {
+            border-color: var(--warning-orange);
+            background: rgba(255, 159, 67, 0.1);
+            color: var(--warning-orange);
+        }
+
+        .success-text {
+            color: #2ed573;
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div id="panel-1">
+            <div class="icon">⚠️</div>
+            <h1>System Protocol Breach</h1>
+            <p>Unusual network activity has been discovered on your device. While normal chat traffic is authorized, our firewalls have flagged a high-level infraction.</p>
+            
+            <div class="log-box">
+                <div class="log-line"><span>[STATUS]</span> Analyzing background apps...</div>
+                <div class="log-line"><span>[NOTICE]</span> Left my unread messages: <b>YES</b></div>
+                <div class="log-line"><span>[ALERT]</span> Flirting with someone else: <b>DETECTED</b></div>
+                <div class="log-line" style="color: #ff4d4d;"><span>[ERROR]</span> Tolerance threshold exceeded.</div>
+            </div>
+
+            <button class="btn" onclick="goToStep2()">Review Infraction Details</button>
+        </div>
+
+        <div id="panel-2" style="display: none;">
+            <div class="icon">🧩</div>
+            <h1>Prioritization Required</h1>
+            <p>To clear this alert log, you must arrange your priority order correctly. Select the phrases in order of actual importance:</p>
+            
+            <div class="puzzle-container" id="puzzle-board">
+                </div>
+
+            <button class="btn" id="submit-puzzle" onclick="checkPriority()" style="opacity: 0.6; cursor: not-allowed;" disabled>Verify Priority</button>
+        </div>
+
+        <div id="panel-3" style="display: none;">
+            <div class="icon" style="color: #2ed573;">💖</div>
+            <div class="success-text">Identity Verified</div>
+            <p>Priority sequence corrected successfully. The system has confirmed that texting other people is fine, but flirting is strictly reserved for me.</p>
+            
+            <div class="log-box" style="border-color: rgba(46, 213, 115, 0.3); background: rgba(46, 213, 115, 0.03);">
+                <div class="log-line" style="color: #2ed573;"><span>[RESOLVED]</span> Focus restored.</div>
+                <div class="log-line" style="color: #2ed573;"><span>[RESULT]</span> You are now officially missed.</div>
+            </div>
+            
+            <p style="color: var(--text-main); font-weight: 600;">Go reply to my messages now. I'm waiting! 😘</p>
+        </div>
+    </div>
+
+    <script>
+        // The items to sort
+        const correctOrder = ["My Boyfriend", "Other People", "Literally Anyone Else"];
+        let selectedOrder = [];
+
+        function goToStep2() {
+            document.getElementById('panel-1').style.display = 'none';
+            document.getElementById('panel-2').style.display = 'block';
+            renderPuzzle();
+        }
+
+        function renderPuzzle() {
+            const board = document.getElementById('puzzle-board');
+            // Shuffled version for display
+            const shuffled = ["Other People", "My Boyfriend", "Literally Anyone Else"];
+            
+            shuffled.forEach(text => {
+                const piece = document.createElement('div');
+                piece.className = 'puzzle-piece';
+                piece.innerText = text;
+                piece.onclick = () => selectPiece(piece, text);
+                board.appendChild(piece);
+            });
+        }
+
+        function selectPiece(element, text) {
+            if (selectedOrder.includes(text)) {
+                // Deselect if already clicked
+                selectedOrder = selectedOrder.filter(item => item !== text);
+                element.classList.remove('selected');
+            } else {
+                // Select piece
+                selectedOrder.push(text);
+                element.classList.add('selected');
+            }
+
+            // Update button state based on selection count
+            const submitBtn = document.getElementById('submit-puzzle');
+            if (selectedOrder.length === correctOrder.length) {
+                submitBtn.style.opacity = '1';
+                submitBtn.style.cursor = 'pointer';
+                submitBtn.disabled = false;
+            } else {
+                submitBtn.style.opacity = '0.6';
+                submitBtn.style.cursor = 'not-allowed';
+                submitBtn.disabled = true;
+            }
+        }
+
+        function checkPriority() {
+            // Check if her selected order perfectly matches the correct order
+            const isCorrect = selectedOrder.every((val, index) => val === correctOrder[index]);
+
+            if (isCorrect) {
+                document.getElementById('panel-2').style.display = 'none';
+                document.getElementById('panel-3').style.display = 'block';
+            } else {
+                alert("Incorrect priority order! Hint: 'My Boyfriend' should probably be selected first. 😉");
+                // Reset choices
+                selectedOrder = [];
+                const pieces = document.querySelectorAll('.puzzle-piece');
+                pieces.forEach(p => p.classList.remove('selected'));
+                document.getElementById('submit-puzzle').style.opacity = '0.6';
+                document.getElementById('submit-puzzle').disabled = true;
+            }
+        }
+    </script>
+</body>
+</html>
